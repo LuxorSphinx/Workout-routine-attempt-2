@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Full Body Strength Lab</title><style>
+:root{color-scheme:dark;font-family:system-ui;background:#101820;color:#edf5f1}body{max-width:850px;margin:auto;padding:18px}h1{font-size:2.4rem}h2{margin-top:28px}section{background:#1b2b34;border-radius:18px;padding:18px;margin:18px 0}p,li{line-height:1.55}button{background:#a9e6c6;color:#10271e;border:0;padding:12px;border-radius:9px;margin:4px;font-weight:bold}nav{display:flex;gap:12px;flex-wrap:wrap}a{color:#a9e6c6}article{border-top:1px solid #465b60;padding:16px 0;display:flex;gap:14px;align-items:flex-start}article img{width:145px;max-width:38%;border-radius:12px}article div{flex:1}h3{margin:0 0 8px}small{color:#b8d0c6}input{accent-color:#a9e6c6}details{margin-top:10px}label{display:block;margin:12px 0}@media(max-width:420px){article{flex-direction:column}article img{max-width:100%}}</style></head><body>
+<header><small>THREE DAYS • FULL BODY</small><h1>Strength in motion</h1><p>Calisthenics, dumbbells and supervised barbell alternatives. Train for strength, muscular development, coordination and everyday movement.</p></header>
+<nav><a href="#week">Schedule</a><a href="#warmup">Warm-up</a><a href="#workout">Workout</a><a href="#progress">Progression</a><a href="#cooldown">Cool-down</a></nav>
+<section id="week"><h2>Your weekly routine</h2><p>Monday — Full body A: squat and push</p><p>Tuesday — Rest or gentle activity</p><p>Wednesday — Full body B: hinge and pull</p><p>Thursday — Rest</p><p>Friday — Full body C: unilateral strength</p><p>Weekend — Rest or enjoyable activity</p><p>Leave at least a day between workouts. Start with one or two sets if you're new, then build towards the listed sets when comfortable.</p></section>
+<section id="warmup"><h2>Warm-up · 5–10 minutes</h2><ol><li>March in place — 2 minutes</li><li>Shoulder circles — 10 each direction</li><li>Arm swings — 10</li><li>Bodyweight squats — 10</li><li>Hip hinges — 10</li><li>Reverse lunges — 5 each side</li><li>Practise the first movement slowly without weight</li></ol></section>
+<section id="workout"><h2>Choose your workout</h2><button onclick="show(0)">Workout A</button><button onclick="show(1)">Workout B</button><button onclick="show(2)">Workout C</button><div id="routine"></div><p>Rest 1–2 minutes, or longer when needed. Use manageable resistance and leave a few repetitions in reserve. A barbell is optional and requires qualified supervision and suitable equipment.</p><button onclick="reset()">Reset today's checklist</button></section>
+<section id="progress"><h2>Structured progression</h2><ol><li>Learn bodyweight movement patterns with controlled technique.</li><li>Repeat sessions consistently and gradually build towards the listed sets.</li><li>Introduce light dumbbells when comfortable and supervised as appropriate.</li><li>Consider supervised barbell alternatives once a qualified coach agrees your technique is ready.</li></ol><p>Do not increase weight on a fixed deadline. Progress only when form, comfort and recovery are good. Avoid maximum lifts or practising carrying another person.</p><p id="status"></p></section>
+<section id="cooldown"><h2>Cool-down · 3–5 minutes</h2><p>Walk gently, then optionally stretch your calves, quads, hamstrings, chest and shoulders for 15–30 seconds without forcing the stretch.</p><p>Eat regular balanced meals, hydrate, sleep 8–10 hours and take rest days. Stop and tell a trusted adult or healthcare professional if you experience sharp pain or dizziness.</p></section>
+<script>
+const data=[
+['A · Squat and push',[
+['Bodyweight or goblet squat','3 × 8–12','Bodyweight squat','Light goblet squat','Supervised squat','Bodyweight squat'],
+['Incline or floor push-up','3 × 6–12','Wall or incline push-up','Dumbbell floor press','Supervised barbell press','Incline or floor push-up'],
+['One-arm supported row','3 × 8–12 each side','Not essential for beginners; use a supported light load','Supported dumbbell row','Supervised barbell row','One-arm supported row'],
+['Reverse lunge','2 × 8 each side','Supported reverse lunge','Light dumbbells at sides','Later supervised variation','Reverse lunge'],
+['Front plank','2 × 20–30 sec','Incline or floor plank','No added weight needed','No barbell needed','Front plank']]],
+['B · Hinge and pull',[
+['Light dumbbell Romanian deadlift','3 × 8–12','Unweighted hip hinge','Light dumbbells','Supervised barbell Romanian deadlift','Light dumbbell Romanian deadlift'],
+['Supported dumbbell row','3 × 8–12','Not essential for beginners','Light dumbbells','Supervised barbell row','One-arm supported row'],
+['Glute bridge','3 × 10–15','Bodyweight bridge','No added weight needed initially','Later supervised alternative','Glute bridge'],
+['Dumbbell overhead press','2 × 8–12','Wall push-up instead','Light dumbbells','Supervised barbell press','Dumbbell overhead press'],
+['Biceps curl','2 × 10–15','Not required','Light dumbbells','Optional supervised alternative','Biceps curl'],
+['Side plank','2 × 15–30 sec each side','Bent-knee side plank','No added weight needed','No barbell needed','Side plank']]],
+['C · Single-leg strength',[
+['Split squat','3 × 8–12 each side','Supported split squat','Light dumbbells','Later supervised variation','Split squat'],
+['Dumbbell floor press','3 × 8–12','Incline push-up','Light dumbbells','Supervised barbell press','Dumbbell floor press'],
+['One-arm supported row','3 × 8–12 each side','Not essential for beginners','Light dumbbell','Supervised barbell row','One-arm supported row'],
+['Bodyweight squat','2 × 12–15','Bodyweight squat','Goblet squat if ready','Supervised squat','Bodyweight squat'],
+['Hammer curl','2 × 10–15','Not required','Light dumbbells','Optional supervised alternative','Hammer curl'],
+['Dead bug','2 × 8–12 each side','Dead bug','No added weight needed','No barbell needed','Dead bug']]]
+];let current=Number(localStorage.getItem('trainingDay')||0);let checks=JSON.parse(localStorage.getItem('trainingChecks')||'{}');
+function show(n){current=n;localStorage.setItem('trainingDay',n);document.getElementById('routine').innerHTML='<h3>'+data[n][0]+'</h3>'+data[n][1].map((x,i)=>{let slug=x[5].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');return '<article><img src="images/'+slug+'.svg" alt="Illustration of '+x[5]+'"><div><label><input type="checkbox" '+(checks[n+'-'+i]?'checked':'')+' onchange="toggle('+i+')"> <b>'+x[0]+'</b></label><p>'+x[1]+'</p><details><summary>Equipment alternatives</summary><p>Bodyweight: '+x[2]+'</p><p>Dumbbells: '+x[3]+'</p><p>Barbell: '+x[4]+'</p></details></div></article>'}).join('');document.getElementById('status').textContent=Object.keys(checks).filter(k=>checks[k]).length+' exercises checked across sessions.'}
+function toggle(i){let k=current+'-'+i;checks[k]=!checks[k];localStorage.setItem('trainingChecks',JSON.stringify(checks));show(current)}
+function reset(){data[current][1].forEach((x,i)=>delete checks[current+'-'+i]);localStorage.setItem('trainingChecks',JSON.stringify(checks));show(current)}show(current);
+</script></body></html>
